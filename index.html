@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<body style="background:#040917;color:#fff;font-family:sans-serif;padding:30px;text-align:center;">
+  <h2>LOU PNG Ikonka Yaratuvchi</h2>
+  <button onclick="downloadAll()" style="padding:12px 24px;font-size:16px;background:#2563eb;color:#fff;border:none;border-radius:10px;cursor:pointer;">
+    3 ta PNG ikonkani yuklab olish
+  </button>
+  <script>
+    function drawIcon(size) {
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const ctx = c.getContext("2d");
+      const bg = ctx.createRadialGradient(size*0.35, size*0.25, size*0.05, size*0.5, size*0.5, size*0.85);
+      bg.addColorStop(0, "#132c63"); bg.addColorStop(0.55, "#071126"); bg.addColorStop(1, "#040917");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = "rgba(56,189,248,0.85)";
+      ctx.lineWidth = size * 0.012;
+      ctx.beginPath(); ctx.arc(size/2, size/2, size*0.30, 0, Math.PI*2); ctx.stroke();
+
+      const orb = ctx.createRadialGradient(size*0.42, size*0.40, size*0.02, size/2, size/2, size*0.26);
+      orb.addColorStop(0, "#7dd3fc"); orb.addColorStop(0.5, "#2563eb"); orb.addColorStop(1, "#0b1b42");
+      ctx.fillStyle = orb;
+      ctx.beginPath(); ctx.arc(size/2, size/2, size*0.258, 0, Math.PI*2); ctx.fill();
+
+      const s = size / 512;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(256*s, 168*s); ctx.lineTo(274*s, 238*s); ctx.lineTo(344*s, 256*s);
+      ctx.lineTo(274*s, 274*s); ctx.lineTo(256*s, 344*s); ctx.lineTo(238*s, 274*s);
+      ctx.lineTo(168*s, 256*s); ctx.lineTo(238*s, 238*s); ctx.closePath(); ctx.fill();
+      return c.toDataURL("image/png");
+    }
+    function download(name, size) {
+      const a = document.createElement("a");
+      a.href = drawIcon(size); a.download = name; a.click();
+    }
+    function downloadAll() {
+      download("icon-192.png", 192);
+      setTimeout(() => download("icon-512.png", 512), 250);
+      setTimeout(() => download("apple-touch-icon.png", 180), 500);
+    }
+  </script>
+</body>
+</html>
