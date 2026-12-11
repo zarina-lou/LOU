@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#132c63" />
+      <stop offset="55%" stop-color="#071126" />
+      <stop offset="100%" stop-color="#040917" />
+    </radialGradient>
+    <radialGradient id="orbGrad" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="45%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#0b1b42" />
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bgGrad)" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="url(#ringGrad)" stroke-width="6" />
+  <circle cx="256" cy="256" r="132" fill="url(#orbGrad)" />
+  <path d="M256 168 L274 238 L344 256 L274 274 L256 344 L238 274 L168 256 L238 238 Z" fill="#ffffff" />
+  <circle cx="320" cy="194" r="11" fill="#e0f2fe" opacity="0.9" />
+</svg>
