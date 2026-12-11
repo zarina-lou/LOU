@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOU PNG Ikonkalar</title>
+  <style>
+    body {
+      background: #040917;
+      color: #f8fafc;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      max-width: 300px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>LOU Ilova Ikonkalari</h2>
+  <p style="color:#94a3b8;font-size:14px;">Ikkala tugmani ketma-ket bosib yuklab oling:</p>
+  <canvas id="preview" width="192" height="192" style="border-radius:36px;box-shadow:0 0 24px rgba(56,189,248,0.4);"></canvas>
+  <button onclick="dl('icon-192.png', 192)">1. icon-192.png yuklab olish</button>
+  <button onclick="dl('icon-512.png', 512)">2. icon-512.png yuklab olish</button>
+
+  <script>
+    function draw(size) {
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+
+      const bg = ctx.createRadialGradient(size*0.35, size*0.25, size*0.05, size*0.5, size*0.5, size*0.85);
+      bg.addColorStop(0, "#132c63");
+      bg.addColorStop(0.55, "#071126");
+      bg.addColorStop(1, "#040917");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = "rgba(56,189,248,0.85)";
+      ctx.lineWidth = size * 0.012;
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size*0.30, 0, Math.PI*2);
+      ctx.stroke();
+
+      const orb = ctx.createRadialGradient(size*0.42, size*0.40, size*0.02, size/2, size/2, size*0.26);
+      orb.addColorStop(0, "#7dd3fc");
+      orb.addColorStop(0.5, "#2563eb");
+      orb.addColorStop(1, "#0b1b42");
+      ctx.fillStyle = orb;
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size*0.258, 0, Math.PI*2);
+      ctx.fill();
+
+      const s = size / 512;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(256*s, 168*s);
+      ctx.lineTo(274*s, 238*s);
+      ctx.lineTo(344*s, 256*s);
+      ctx.lineTo(274*s, 274*s);
+      ctx.lineTo(256*s, 344*s);
+      ctx.lineTo(238*s, 274*s);
+      ctx.lineTo(168*s, 256*s);
+      ctx.lineTo(238*s, 238*s);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(224,242,254,0.9)";
+      ctx.beginPath();
+      ctx.arc(320*s, 194*s, 11*s, 0, Math.PI*2);
+      ctx.fill();
+
+      return c;
+    }
+
+    const prev = document.getElementById("preview").getContext("2d");
+    prev.drawImage(draw(192), 0, 0);
+
+    function dl(name, size) {
+      const a = document.createElement("a");
+      a.href = draw(size).toDataURL("image/png");
+      a.download = name;
+      a.click();
+    }
+  </script>
+</body>
+</html>
